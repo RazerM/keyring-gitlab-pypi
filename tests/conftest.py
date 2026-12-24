@@ -16,12 +16,17 @@ from typing import Any, Never, Protocol, cast
 import pytest
 import tomli_w
 from attrs import define, field, setters
-from platformdirs import user_config_path
+from platformdirs import PlatformDirs, user_config_path
 from pyfakefs.fake_filesystem import FakeFilesystem
 from pytest import FixtureRequest, Metafunc, MonkeyPatch
 from yarl import URL
 
 from keyrings.gitlab_pypi import GitlabPypi, iter_config_paths
+
+# platformdirs imports modules lazily on Python 3.15. Make it import them before
+# any test uses pyfakefs, otherwise it would keep using the fake modules in later
+# tests.
+list(PlatformDirs().iter_config_paths())
 
 
 def _convert_path_to_str(path: str | os.PathLike[str]) -> str:
