@@ -17,7 +17,7 @@ def test_linux_user_config_dir() -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="requires macOS")
-def test_macos_user_config_dir(fs: FakeFilesystem) -> None:
+def test_macos_user_config_dir(fs: FakeFilesystem, monkeypatch: MonkeyPatch) -> None:
     # Default is Linux-like ~/.config
     assert user_config_path() == Path("~/.config").expanduser()
 
@@ -25,6 +25,10 @@ def test_macos_user_config_dir(fs: FakeFilesystem) -> None:
     path = Path("~/Library/Application Support/gitlab-pypi").expanduser()
     fs.create_dir(path)
     assert user_config_path() == path
+
+    # XDG_CONFIG_HOME replaces the macOS convention
+    monkeypatch.setenv("XDG_CONFIG_HOME", "/foo")
+    assert user_config_path() == Path("/foo")
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="requires Windows")
@@ -45,8 +49,25 @@ def test_linux_system_config_dir(monkeypatch: MonkeyPatch) -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="requires macOS")
-def test_macos_system_config_dir() -> None:
+def test_macos_system_config_dir(monkeypatch: MonkeyPatch) -> None:
+    framework = "Frameworks/Python.framework/Versions/3.15"
+    monkeypatch.setattr(sys, "base_prefix", f"/Library/{framework}")
     assert system_config_paths() == [Path("/Library/Application Support/gitlab-pypi")]
+
+    # platformdirs adds a directory if Python was installed with Homebrew
+    homebrew_prefix = f"/opt/homebrew/opt/python@3.15/{framework}"
+    monkeypatch.setattr(sys, "base_prefix", homebrew_prefix)
+    assert system_config_paths() == [
+        Path("/opt/homebrew/share/gitlab-pypi"),
+        Path("/Library/Application Support/gitlab-pypi"),
+    ]
+
+    # XDG_CONFIG_DIRS replaces the macOS convention
+    monkeypatch.setenv("XDG_CONFIG_DIRS", "/etc/foo:/etc/bar")
+    assert system_config_paths() == [
+        Path("/etc/foo/gitlab-pypi"),
+        Path("/etc/bar/gitlab-pypi"),
+    ]
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="requires Windows")
