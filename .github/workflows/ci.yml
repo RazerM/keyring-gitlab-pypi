@@ -33,7 +33,7 @@ jobs:
 
   tests:
     name: "Python ${{ matrix.python-version }} on ${{ matrix.os }}"
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && vars.RUNNER_MACOS || matrix.os }}
 
     strategy:
       fail-fast: false
