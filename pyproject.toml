@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "keyring-gitlab-pypi"
@@ -57,8 +57,8 @@ typing = [
     "mypy>=1.19.1",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/keyrings"]
 
 [tool.ruff.lint]
 select = [
