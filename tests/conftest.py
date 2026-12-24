@@ -23,6 +23,11 @@ from yarl import URL
 
 from keyrings.gitlab_pypi import GitlabPypi, iter_config_paths
 
+# platformdirs imports modules such as posixpath lazily on Python 3.15. If that first
+# happened while pyfakefs was active, platformdirs would keep the fake module for
+# later tests, so look up the paths once with the real modules.
+list(iter_config_paths())
+
 
 def _convert_path_to_str(path: str | os.PathLike[str]) -> str:
     """Fix mypy for attrs converter arg."""
