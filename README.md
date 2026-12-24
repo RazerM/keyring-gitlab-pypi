@@ -25,7 +25,7 @@
 
     <dl>
       <dt>macOS</dt>
-      <dd><code>$HOME/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code> if directory <code>$HOME/Library/Application Support/gitlab-pypi</code> exists, or <code>$HOME/.config/gitlab-pypi.toml</code> otherwise.</dd>
+      <dd><code>$HOME/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code> if directory <code>$HOME/Library/Application Support/gitlab-pypi</code> exists, <code>$XDG_CONFIG_HOME/gitlab-pypi.toml</code> if <code>XDG_CONFIG_HOME</code> is set, or <code>$HOME/.config/gitlab-pypi.toml</code> otherwise.</dd>
 
       <dt>Linux</dt>
       <dd><code>$XDG_CONFIG_HOME/gitlab-pypi.toml</code> if <code>XDG_CONFIG_HOME</code> is set, or <code>$HOME/.config/gitlab-pypi.toml</code> otherwise.</dd>
@@ -38,7 +38,14 @@
 
     <dl>
       <dt>macOS</dt>
-      <dd><code>/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code></dd>
+      <dd>
+        <p>
+          <code>&lt;config_dir&gt;/gitlab-pypi/gitlab-pypi.toml</code> where <code>&lt;config_dir&gt;</code> is any of the paths set in <code>$XDG_CONFIG_DIRS</code>, if it is set
+        </p>
+        <p>
+          <code>/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code> is higher priority than the above.
+        </p>
+      </dd>
 
       <dt>Linux</dt>
       <dd>

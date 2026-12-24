@@ -17,9 +17,11 @@ def test_linux_user_config_dir() -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="requires macOS")
-def test_macos_user_config_dir(fs: FakeFilesystem) -> None:
-    # Default is Linux-like ~/.config
+def test_macos_user_config_dir(fs: FakeFilesystem, monkeypatch: MonkeyPatch) -> None:
+    # Default is the same as Linux
     assert user_config_path() == Path("~/.config").expanduser()
+    monkeypatch.setenv("XDG_CONFIG_HOME", "/foo")
+    assert user_config_path() == Path("/foo")
 
     # macOS convention will be used if it exists
     path = Path("~/Library/Application Support/gitlab-pypi").expanduser()
@@ -45,8 +47,14 @@ def test_linux_system_config_dir(monkeypatch: MonkeyPatch) -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="requires macOS")
-def test_macos_system_config_dir() -> None:
+def test_macos_system_config_dir(monkeypatch: MonkeyPatch) -> None:
     assert system_config_paths() == [Path("/Library/Application Support/gitlab-pypi")]
+    monkeypatch.setenv("XDG_CONFIG_DIRS", "/etc/foo:/etc/bar")
+    assert system_config_paths() == [
+        Path("/etc/foo/gitlab-pypi"),
+        Path("/etc/bar/gitlab-pypi"),
+        Path("/Library/Application Support/gitlab-pypi"),
+    ]
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="requires Windows")

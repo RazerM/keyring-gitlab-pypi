@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import platformdirs
 from keyring.backend import KeyringBackend
 from keyring.credentials import SimpleCredential
+from platformdirs.unix import Unix
 from yarl import URL
 
 CONFIG_APPNAME = "gitlab-pypi"
@@ -20,16 +21,20 @@ ENV_VAR_PATTERN = re.compile(
     r"^KEYRING_GITLAB_PYPI_(?P<name>.+)_(?P<field>INSTANCE|TOKEN|USERNAME)$"
 )
 
+# The macOS directories from platformdirs vary with its version and with how Python
+# was installed, so they aren't used here.
+MACOS_CONFIG_DIR = f"Library/Application Support/{CONFIG_APPNAME}"
+
 
 def user_config_path() -> Path:
     if sys.platform == "darwin":
         # Use ~/Library/Application Support/gitlab-pypi if it exists
-        path = platformdirs.user_config_path(CONFIG_APPNAME)
+        path = Path.home() / MACOS_CONFIG_DIR
         if path.is_dir():
             return path
 
-        # Default to Linux-like ~/.config
-        return Path("~/.config").expanduser()
+        # Default to the same path as Linux
+        return Unix().user_config_path
 
     if sys.platform == "linux":
         return platformdirs.user_config_path()
@@ -38,11 +43,18 @@ def user_config_path() -> Path:
 
 
 def system_config_paths() -> list[Path]:
+    if sys.platform == "darwin":
+        paths = [Path("/", MACOS_CONFIG_DIR)]
+        if os.environ.get("XDG_CONFIG_DIRS"):
+            xdg_dirs = Unix(CONFIG_APPNAME, multipath=True).site_config_dir
+            paths = [Path(d) for d in xdg_dirs.split(os.pathsep)] + paths
+        return paths
+
     dirs = platformdirs.site_config_dir(
         CONFIG_APPNAME, appauthor=False, multipath=True
     ).split(os.pathsep)
 
-    if sys.platform not in ("darwin", "win32"):
+    if sys.platform != "win32":
         dirs.append("/etc")
 
     return [Path(d) for d in dirs]

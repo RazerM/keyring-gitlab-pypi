@@ -221,13 +221,25 @@ def pytest_generate_tests(metafunc: Metafunc) -> None:
     if "scenario" in metafunc.fixturenames:
         home = Path.home()
         if sys.platform == "darwin":
+            config_home = home / ".customconfig"
             dirs = [
                 ConfigPathScenario(home / "Library/Application Support/gitlab-pypi"),
                 ConfigPathScenario(home / ".config"),
+                ConfigPathScenario(config_home, {"XDG_CONFIG_HOME": str(config_home)}),
                 ConfigPathScenario("/Library/Application Support/gitlab-pypi"),
+                ConfigPathScenario(
+                    "/etc/foo/gitlab-pypi", {"XDG_CONFIG_DIRS": "/etc/foo"}
+                ),
                 EnvVarScenario(),
             ]
-            ids = ["macos-user", "macos-user-linux-like", "macos-system", "env-vars"]
+            ids = [
+                "macos-user",
+                "macos-user-linux-like",
+                "macos-user-xdg-config-home",
+                "macos-system",
+                "macos-system-xdg-config-dirs",
+                "env-vars",
+            ]
         elif sys.platform == "linux":
             config_home = home / ".customconfig"
             dirs = [

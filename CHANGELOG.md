@@ -5,11 +5,18 @@
 ### Added
 
 - Python 3.15 support.
+- Support for `XDG_CONFIG_HOME` and `XDG_CONFIG_DIRS` on macOS.
 
 ### Removed
 
 - Python 3.9 support.
 - Python 3.10 support.
+
+### Fixed
+
+- Configuration files in `Library/Application Support` on macOS were ignored if
+  `XDG_CONFIG_HOME` or `XDG_CONFIG_DIRS` was set and platformdirs 4.6.0 or later
+  was installed.
 
 ## 1.2 - 2026-02-27
 
