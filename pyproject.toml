@@ -35,10 +35,14 @@ Repository = "https://github.com/RazerM/keyring-gitlab-pypi"
 
 [dependency-groups]
 dev = [
+    { include-group = "check-sdist" },
     { include-group = "coverage" },
     { include-group = "nox" },
     { include-group = "test" },
     "ruff==0.15.4",
+]
+check-sdist = [
+    "check-sdist>=1.5.0",
 ]
 coverage = [
     "coverage[toml]>=7.10.2",
