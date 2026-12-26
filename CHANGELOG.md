@@ -1,22 +1,6 @@
 # Change Log
 
-## Unreleased
-
-### Added
-
-- Python 3.15 support.
-
-### Changed
-
-- On macOS, `XDG_CONFIG_HOME` and `XDG_CONFIG_DIRS` now replace the user and
-  system `Library/Application Support` directories if they are set.
-- On macOS, system configuration files are also read from Homebrew's `share`
-  directory if Python was installed with Homebrew.
-
-### Removed
-
-- Python 3.9 support.
-- Python 3.10 support.
+<!-- towncrier release notes start -->
 
 ## 1.2 - 2026-02-27
 
