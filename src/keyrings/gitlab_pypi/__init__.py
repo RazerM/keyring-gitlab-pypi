@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import platformdirs
 from keyring.backend import KeyringBackend
 from keyring.credentials import SimpleCredential
+from platformdirs.unix import Unix
 from yarl import URL
 
 CONFIG_APPNAME = "gitlab-pypi"
@@ -23,13 +24,14 @@ ENV_VAR_PATTERN = re.compile(
 
 def user_config_path() -> Path:
     if sys.platform == "darwin":
-        # Use ~/Library/Application Support/gitlab-pypi if it exists
-        path = platformdirs.user_config_path(CONFIG_APPNAME)
-        if path.is_dir():
-            return path
+        if not os.environ.get("XDG_CONFIG_HOME"):
+            # Use ~/Library/Application Support/gitlab-pypi if it exists
+            path = platformdirs.user_config_path(CONFIG_APPNAME)
+            if path.is_dir():
+                return path
 
-        # Default to Linux-like ~/.config
-        return Path("~/.config").expanduser()
+        # Default to the same path as Linux
+        return Unix().user_config_path
 
     if sys.platform == "linux":
         return platformdirs.user_config_path()
