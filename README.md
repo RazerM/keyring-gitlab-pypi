@@ -43,7 +43,7 @@
           If <code>XDG_CONFIG_DIRS</code> is set, <code>&lt;config_dir&gt;/gitlab-pypi/gitlab-pypi.toml</code> where <code>&lt;config_dir&gt;</code> is any of the paths set in <code>$XDG_CONFIG_DIRS</code>.
         </p>
         <p>
-          If it isn't set, <code>/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code>. If Python was installed with Homebrew, <code>$(brew --prefix)/share/gitlab-pypi/gitlab-pypi.toml</code> is also used, with lower priority.
+          If it isn't set, <code>/Library/Application Support/gitlab-pypi/gitlab-pypi.toml</code>. If Python was installed with Homebrew, <code>$(brew --prefix)/share/gitlab-pypi/gitlab-pypi.toml</code> is also used, with higher priority.
         </p>
       </dd>
 

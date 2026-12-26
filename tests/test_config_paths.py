@@ -42,8 +42,8 @@ def test_linux_system_config_dir(monkeypatch: MonkeyPatch) -> None:
     assert system_config_paths() == [Path("/etc/xdg/gitlab-pypi"), Path("/etc")]
     monkeypatch.setenv("XDG_CONFIG_DIRS", "/etc/foo:/etc/bar")
     assert system_config_paths() == [
-        Path("/etc/foo/gitlab-pypi"),
         Path("/etc/bar/gitlab-pypi"),
+        Path("/etc/foo/gitlab-pypi"),
         Path("/etc"),
     ]
 
@@ -58,15 +58,15 @@ def test_macos_system_config_dir(monkeypatch: MonkeyPatch) -> None:
     homebrew_prefix = f"/opt/homebrew/opt/python@3.15/{framework}"
     monkeypatch.setattr(sys, "base_prefix", homebrew_prefix)
     assert system_config_paths() == [
-        Path("/opt/homebrew/share/gitlab-pypi"),
         Path("/Library/Application Support/gitlab-pypi"),
+        Path("/opt/homebrew/share/gitlab-pypi"),
     ]
 
     # XDG_CONFIG_DIRS replaces the macOS convention
     monkeypatch.setenv("XDG_CONFIG_DIRS", "/etc/foo:/etc/bar")
     assert system_config_paths() == [
-        Path("/etc/foo/gitlab-pypi"),
         Path("/etc/bar/gitlab-pypi"),
+        Path("/etc/foo/gitlab-pypi"),
     ]
 
 
