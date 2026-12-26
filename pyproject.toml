@@ -39,6 +39,7 @@ dev = [
     { include-group = "coverage" },
     { include-group = "nox" },
     { include-group = "test" },
+    { include-group = "towncrier" },
     "ruff==0.17.6",
 ]
 check-sdist = [
@@ -56,6 +57,9 @@ test = [
     "pytest-xdist>=3.6.1",
     "pytest>=8.3.5",
     "tomli-w>=1.2.0",
+]
+towncrier = [
+    "towncrier>=26.9.0",
 ]
 typing = [
     "mypy>=1.19.1",
@@ -115,3 +119,27 @@ explicit_package_bases = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.towncrier]
+filename = "CHANGELOG.md"
+directory = "newsfragments"
+issue_format = "[#{issue}](https://github.com/RazerM/keyring-gitlab-pypi/issues/{issue})"
+title_format = "## [{version}](https://github.com/RazerM/keyring-gitlab-pypi/releases/tag/{version}) - {project_date}"
+
+[[tool.towncrier.type]]
+name = "Added"
+
+[[tool.towncrier.type]]
+name = "Changed"
+
+[[tool.towncrier.type]]
+name = "Deprecated"
+
+[[tool.towncrier.type]]
+name = "Removed"
+
+[[tool.towncrier.type]]
+name = "Fixed"
+
+[[tool.towncrier.type]]
+name = "Security"
