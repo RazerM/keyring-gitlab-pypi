@@ -44,6 +44,9 @@ def system_config_paths() -> list[Path]:
         CONFIG_APPNAME, appauthor=False, multipath=True
     ).split(os.pathsep)
 
+    # platformdirs puts the highest precedence directory first
+    dirs.reverse()
+
     if sys.platform not in ("darwin", "win32"):
         dirs.append("/etc")
 
