@@ -39,7 +39,7 @@ dev = [
     { include-group = "coverage" },
     { include-group = "nox" },
     { include-group = "test" },
-    "ruff==0.15.4",
+    "ruff==0.17.6",
 ]
 check-sdist = [
     "check-sdist>=1.5.0",
@@ -65,10 +65,12 @@ typing = [
 packages = ["src/keyrings"]
 
 [tool.ruff.lint]
-select = [
-    "E4", "E7", "E9", "F", # ruff defaults
-    "I", # isort
-    "UP", # pyupgrade
+extend-select = [
+    "RUF", # ruff
+    "TC006", # flake8-type-checking
+]
+ignore = [
+    "PT031", # makes tests harder to read by moving code out of pytest.warns blocks
 ]
 
 [tool.coverage.run]

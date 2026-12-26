@@ -68,7 +68,7 @@ class Scenario(Protocol):
     def configure(  # pragma: no cover
         self,
         instance: str | Invalid,
-        username: str | None | Invalid,
+        username: str | Invalid | None,
         token: str | Invalid,
         *,
         create_lower_precedence_config_files: bool = True,
@@ -97,7 +97,7 @@ class ConfigPathScenario(Scenario):
     def configure(
         self,
         instance: str | Invalid,
-        username: str | None | Invalid,
+        username: str | Invalid | None,
         token: str | Invalid,
         *,
         create_lower_precedence_config_files: bool = True,
@@ -153,7 +153,7 @@ class EnvVarScenario(Scenario):
     def configure(
         self,
         instance: str | Invalid,
-        username: str | None | Invalid,
+        username: str | Invalid | None,
         token: str | Invalid,
         *,
         create_lower_precedence_config_files: bool = True,
@@ -219,7 +219,7 @@ def scenario(
 ) -> Scenario:
     scenario = request.param
     scenario.monkeypatch = monkeypatch
-    return cast(Scenario, scenario)
+    return cast("Scenario", scenario)
 
 
 def pytest_generate_tests(metafunc: Metafunc) -> None:
@@ -427,7 +427,7 @@ def invalid_config(
 def isolate_env(monkeypatch: MonkeyPatch) -> None:
     keys = [
         key
-        for key in os.environ.keys()
+        for key in os.environ
         if re.match(r"(CI|GITLAB|XDG|KEYRING_GITLAB_PYPI)_", key)
     ]
     for key in keys:
