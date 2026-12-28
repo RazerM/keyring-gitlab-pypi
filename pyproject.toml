@@ -55,7 +55,7 @@ test = [
     "attrs>=25.3.0",
     "pyfakefs>=5.8.0",
     "pytest-xdist>=3.6.1",
-    "pytest>=8.3.5",
+    "pytest>=9.0.3",
     "tomli-w>=1.2.0",
 ]
 towncrier = [
@@ -117,7 +117,7 @@ warn_unused_configs = true
 warn_unused_ignores = true
 explicit_package_bases = true
 
-[tool.pytest.ini_options]
+[tool.pytest]
 testpaths = ["tests"]
 
 [tool.towncrier]
