@@ -118,6 +118,7 @@ warn_unused_ignores = true
 explicit_package_bases = true
 
 [tool.pytest]
+strict = true
 testpaths = ["tests"]
 
 [tool.towncrier]
