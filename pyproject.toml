@@ -51,6 +51,9 @@ coverage = [
 nox = [
     "nox>=2026.4.10",
 ]
+release = [
+    "packaging>=26.3",
+]
 test = [
     "attrs>=25.3.0",
     "pyfakefs>=5.8.0",

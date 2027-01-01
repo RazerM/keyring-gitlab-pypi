@@ -589,6 +589,9 @@ dev = [
 nox = [
     { name = "nox" },
 ]
+release = [
+    { name = "packaging" },
+]
 test = [
     { name = "attrs" },
     { name = "pyfakefs" },
@@ -626,6 +629,7 @@ dev = [
     { name = "towncrier", specifier = ">=26.9.0" },
 ]
 nox = [{ name = "nox", specifier = ">=2026.4.10" }]
+release = [{ name = "packaging", specifier = ">=26.3" }]
 test = [
     { name = "attrs", specifier = ">=25.3.0" },
     { name = "pyfakefs", specifier = ">=5.8.0" },
